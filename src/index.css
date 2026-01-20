@@ -1,0 +1,650 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=VT323&family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-handwritten: 'Caveat', cursive;
+  --font-mono: 'VT323', monospace;
+  --font-code: 'Fira Code', monospace;
+  --font-body: 'Inter', sans-serif;
+
+  /* Light mode colors */
+  --color-cream: #F5F0E6;
+  --color-paper: #FFFEF9;
+  --color-ink: #2D2D2D;
+  --color-ink-light: #6B6B6B;
+
+  /* Dark mode colors */
+  --color-dark-bg: #1E1E1E;
+  --color-dark-card: #252526;
+  --color-dark-border: #3C3C3C;
+  --color-dark-text: #D4D4D4;
+  --color-dark-text-dim: #808080;
+
+  /* Card border */
+  --color-card-border: #D4A574;
+  --color-card-border-dark: #C49564;
+
+  /* Buttons */
+  --color-teal: #5DADE2;
+  --color-teal-hover: #4A9FD4;
+  --color-gray-btn: #E8E8E8;
+  --color-gray-btn-hover: #D8D8D8;
+
+  /* Terminal colors */
+  --color-terminal-green: #4EC9B0;
+  --color-terminal-yellow: #DCDCAA;
+  --color-terminal-blue: #569CD6;
+  --color-terminal-pink: #C586C0;
+  --color-terminal-orange: #CE9178;
+
+  /* Sticky note */
+  --color-sticky: #FFE066;
+  --color-sticky-dark: #F5D654;
+  --color-tape: #FFB6C1;
+
+  /* Todo */
+  --color-check-done: #7CB342;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Light Mode Body */
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  background-image: radial-gradient(circle, #D4C4B0 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--color-ink);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark Mode Body */
+body.dark {
+  background-color: var(--color-dark-bg);
+  background-image: radial-gradient(circle, #333 1px, transparent 1px);
+  color: var(--color-dark-text);
+}
+
+/* Paper Card - Light */
+.paper-card {
+  background-color: var(--color-paper);
+  border: 3px solid var(--color-card-border);
+  border-radius: 1rem;
+  box-shadow:
+    4px 4px 0 rgba(0, 0, 0, 0.08),
+    8px 8px 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transition: all 0.3s;
+}
+
+/* Paper Card - Dark */
+body.dark .paper-card {
+  background-color: var(--color-dark-card);
+  border-color: var(--color-dark-border);
+  box-shadow:
+    4px 4px 0 rgba(0, 0, 0, 0.3),
+    8px 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.dark .paper-card .text-ink {
+  color: var(--color-dark-text);
+}
+
+body.dark .paper-card .text-ink-light {
+  color: var(--color-dark-text-dim);
+}
+
+/* Timer Box */
+.timer-box {
+  border: 2px dashed var(--color-card-border);
+  border-radius: 0.5rem;
+  padding: 1rem 2rem;
+  background-color: var(--color-paper);
+  transition: all 0.3s;
+}
+
+body.dark .timer-box {
+  border-color: var(--color-terminal-green);
+  background-color: var(--color-dark-bg);
+}
+
+/* Timer Display */
+.timer-display {
+  font-family: var(--font-mono);
+  font-size: 4rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--color-ink);
+  line-height: 1;
+}
+
+body.dark .timer-display {
+  color: var(--color-terminal-green);
+  text-shadow: 0 0 10px rgba(78, 201, 176, 0.3);
+}
+
+/* Handwritten Title */
+.handwritten {
+  font-family: var(--font-handwritten);
+}
+
+/* Terminal/Code font */
+.font-code {
+  font-family: var(--font-code);
+}
+
+/* Progress Bar (Terminal style) */
+.progress-bar-container {
+  background-color: #333;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  height: 1.25rem;
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-terminal-green), var(--color-teal));
+  transition: width 0.3s ease;
+  display: flex;
+  align-items: center;
+  padding-left: 0.5rem;
+}
+
+.progress-bar-text {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-dark-text);
+}
+
+/* Console Log Messages */
+.console-log {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  padding: 0.5rem;
+  background-color: #1E1E1E;
+  border-radius: 0.25rem;
+  color: var(--color-dark-text);
+}
+
+.console-log .keyword {
+  color: var(--color-terminal-blue);
+}
+
+.console-log .function {
+  color: var(--color-terminal-yellow);
+}
+
+.console-log .string {
+  color: var(--color-terminal-orange);
+}
+
+.console-log .comment {
+  color: var(--color-terminal-green);
+}
+
+/* ASCII Art */
+.ascii-art {
+  font-family: var(--font-code);
+  font-size: 0.6rem;
+  line-height: 1.1;
+  white-space: pre;
+  color: var(--color-terminal-green);
+}
+
+/* Keyboard Hint */
+.kbd {
+  display: inline-block;
+  padding: 0.15rem 0.4rem;
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  background-color: #E0E0E0;
+  border: 1px solid #B0B0B0;
+  border-radius: 0.25rem;
+  box-shadow: 0 2px 0 #B0B0B0;
+}
+
+body.dark .kbd {
+  background-color: #3C3C3C;
+  border-color: #555;
+  box-shadow: 0 2px 0 #555;
+  color: var(--color-dark-text);
+}
+
+/* Input Style */
+.paper-input {
+  font-family: var(--font-body);
+  padding: 0.4rem 0.6rem;
+  border: 1.5px solid var(--color-card-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-paper);
+  font-size: 0.875rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.paper-input:focus {
+  border-color: var(--color-card-border-dark);
+}
+
+body.dark .paper-input {
+  background-color: var(--color-dark-bg);
+  border-color: var(--color-dark-border);
+  color: var(--color-dark-text);
+}
+
+.number-input {
+  width: 3.5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+}
+
+/* Button Base */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 500;
+  padding: 0.6rem 1.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Teal pill button */
+.btn-primary {
+  background-color: var(--color-teal);
+  color: white;
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-teal-hover);
+}
+
+/* Gray rounded button */
+.btn-secondary {
+  background-color: var(--color-gray-btn);
+  color: var(--color-ink);
+  border-radius: 0.5rem;
+  border: 1px solid #D0D0D0;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-gray-btn-hover);
+}
+
+body.dark .btn-secondary {
+  background-color: var(--color-dark-border);
+  border-color: #555;
+  color: var(--color-dark-text);
+}
+
+body.dark .btn-secondary:hover {
+  background-color: #4a4a4a;
+}
+
+/* Dark mode toggle button */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-card-border);
+  background-color: var(--color-paper);
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  z-index: 100;
+}
+
+body.dark .theme-toggle {
+  background-color: var(--color-dark-card);
+  border-color: var(--color-dark-border);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Sticky Note */
+.sticky-note {
+  background-color: var(--color-sticky);
+  border-radius: 0.25rem;
+  box-shadow:
+    3px 3px 0 rgba(0, 0, 0, 0.1),
+    6px 6px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.sticky-note::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 16px;
+  background-color: var(--color-tape);
+  border-radius: 2px;
+  opacity: 0.9;
+}
+
+/* Sticky input */
+.sticky-input {
+  background-color: rgba(255, 255, 255, 0.4);
+  border: none;
+  border-bottom: 1px dashed var(--color-ink-light);
+  padding: 0.4rem 0.5rem;
+  font-family: var(--font-handwritten);
+  font-size: 1.1rem;
+  outline: none;
+  width: 100%;
+}
+
+.sticky-input::placeholder {
+  color: var(--color-ink-light);
+  font-style: italic;
+}
+
+/* Notebook */
+.notebook {
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-card-border);
+  border-radius: 0.5rem;
+  box-shadow:
+    3px 3px 0 rgba(0, 0, 0, 0.08),
+    6px 6px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+body.dark .notebook {
+  background-color: var(--color-dark-card);
+  border-color: var(--color-dark-border);
+}
+
+/* Spiral binding */
+.spiral-binding {
+  display: flex;
+  gap: 8px;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #E0D8CC;
+}
+
+body.dark .spiral-binding {
+  border-bottom-color: var(--color-dark-border);
+}
+
+.spiral-hole {
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-cream);
+  border: 2px solid #C0B8A8;
+  border-radius: 50%;
+}
+
+body.dark .spiral-hole {
+  background-color: var(--color-dark-bg);
+  border-color: var(--color-dark-border);
+}
+
+/* Checkbox circle */
+.checkbox-circle {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--color-ink-light);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  background-color: transparent;
+}
+
+.checkbox-circle.checked {
+  background-color: var(--color-check-done);
+  border-color: var(--color-check-done);
+}
+
+.checkbox-circle.checked::after {
+  content: '✓';
+  font-size: 0.7rem;
+  color: white;
+  font-weight: bold;
+}
+
+/* Strikethrough */
+.task-done {
+  text-decoration: line-through;
+  color: var(--color-ink-light);
+}
+
+body.dark .task-done {
+  color: var(--color-dark-text-dim);
+}
+
+/* Delete button */
+.delete-btn {
+  color: #E57373;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+}
+
+/* Notebook lines */
+.notebook-line {
+  border-bottom: 1px solid #E8E0D4;
+  padding: 0.5rem 0;
+}
+
+body.dark .notebook-line {
+  border-bottom-color: var(--color-dark-border);
+}
+
+/* Keyboard shortcuts hint */
+.shortcuts-hint {
+  font-family: var(--font-code);
+  font-size: 0.65rem;
+  color: var(--color-ink-light);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+body.dark .shortcuts-hint {
+  color: var(--color-dark-text-dim);
+}
+
+/* Pulse animation for timer */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.timer-running {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.bounce-on-hover:hover {
+  animation: bounce 0.3s ease;
+}
+
+/* Slide in animation for notifications */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* Better button hover effects */
+.btn {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+body.dark .btn:hover {
+  box-shadow: 0 4px 12px rgba(78, 201, 176, 0.2);
+}
+
+/* Smooth scale on hover */
+.hover-scale {
+  transition: transform 0.2s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Glow effect for dark mode */
+body.dark .glow-green {
+  box-shadow: 0 0 10px rgba(78, 201, 176, 0.4);
+}
+
+/* Wiggle animation for checkbox */
+@keyframes wiggle {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-5deg);
+  }
+
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+.checkbox-circle:hover {
+  animation: wiggle 0.3s ease;
+}
+
+/* Theme toggle animation */
+.theme-toggle {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.15) rotate(15deg);
+}
+
+/* Card hover lift */
+.paper-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.paper-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Sticky note hover */
+.sticky-note {
+  transition: all 0.3s ease;
+}
+
+.sticky-note:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+/* Notebook hover */
+.notebook {
+  transition: all 0.3s ease;
+}
+
+.notebook:hover {
+  transform: translateY(-2px);
+}
+
+/* Terminal Cursor Blink */
+@keyframes cursor-blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  color: var(--color-terminal-green);
+  animation: cursor-blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* Sound button */
+.paper-card {
+  position: relative;
+}
