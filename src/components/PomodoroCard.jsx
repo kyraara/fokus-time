@@ -229,16 +229,6 @@ const PomodoroCard = ({ isDark }) => {
                 </div>
             </div>
 
-            {isDark && (
-                <div className="text-center mt-4 text-xs font-code text-dark-text-dim">
-                    <span className="kbd">Space</span> Start/Pause
-                    <span className="mx-2">•</span>
-                    <span className="kbd">R</span> Reset
-                    <span className="mx-2">•</span>
-                    <span className="kbd">M</span> Sound
-                </div>
-            )}
-
             <div className={`text-center mt-5 pt-4 border-t border-dashed ${isDark ? 'border-dark-border' : 'border-card-border'}`}>
                 <p className={`text-sm ${isDark ? 'font-code text-dark-text-dim' : 'text-ink-light'}`}>
                     Total Focus: <span className={isDark ? 'text-terminal-green' : 'text-ink font-semibold'}>{totalFocusTime} min</span>
